@@ -11,28 +11,29 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.mobv_zadanie.ui.theme.Mobv_zadanieTheme
 import com.example.mobv_zadanie.domain.model.Difficulty
 import com.example.mobv_zadanie.domain.model.QuestionType
+import com.example.mobv_zadanie.ui.theme.Mobv_zadanieTheme
 
 @Composable
-fun QuizLobbyScreen() {
-    var selectedDifficulty by rememberSaveable { mutableStateOf(Difficulty.ANY) }
-    var selectedQuestionType by rememberSaveable { mutableStateOf(QuestionType.MULTIPLE_CHOICE) }
+fun QuizLobbyScreen(
+    uiState: LobbyUiState,
+    onDifficultySelected: (Difficulty) -> Unit,
+    onQuestionTypeSelected: (QuestionType) -> Unit,
+    onCategorySelected: (Int?) -> Unit,
+    onRetryClick: () -> Unit
+) {
 
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         Column(
@@ -44,14 +45,52 @@ fun QuizLobbyScreen() {
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text("Nastavenie kvízu", style = MaterialTheme.typography.headlineSmall)
+            Text("Kategória", style = MaterialTheme.typography.titleMedium)
+            when {
+                uiState.isLoading -> {
+                    Text("Načítavam kategórie…")
+                }
+
+                uiState.errorMessage != null -> {
+                    Text(
+                        text = uiState.errorMessage,
+                        color = MaterialTheme.colorScheme.error
+                    )
+
+                    Button(onClick = onRetryClick) {
+                        Text("Skúsiť znova")
+                    }
+                }
+
+                uiState.categories.isEmpty() -> {
+                    Text("Nie sú dostupné žiadne kategórie.")
+                }
+
+                else -> {
+                    Column(Modifier.selectableGroup()) {
+                        LobbyOption(
+                            label = "Ľubovoľná kategória",
+                            selected = uiState.selectedCategoryid == null,
+                            onClick = { onCategorySelected(null) }
+                        )
+
+                        uiState.categories.forEach { category ->
+                            LobbyOption(
+                                label = category.name,
+                                selected = uiState.selectedCategoryid == category.id,
+                                onClick = { onCategorySelected(category.id) }
+                            )
+                        }
+                    }
+                }
+            }
             Text("Náročnosť", style = MaterialTheme.typography.titleMedium)
             Column(Modifier.selectableGroup()) {
                 Difficulty.entries.forEach { difficulty ->
                     LobbyOption(
                         label = difficulty.label,
-                        selected = selectedDifficulty == difficulty,
-                        onClick = { selectedDifficulty = difficulty }
-                    )
+                        selected = uiState.selectedDifficulty == difficulty,
+                        onClick = { onDifficultySelected(difficulty) })
                 }
             }
             Text("Typ otázok", style = MaterialTheme.typography.titleMedium)
@@ -59,9 +98,8 @@ fun QuizLobbyScreen() {
                 QuestionType.entries.forEach { questionType ->
                     LobbyOption(
                         label = questionType.label,
-                        selected = selectedQuestionType == questionType,
-                        onClick = { selectedQuestionType = questionType }
-                    )
+                        selected = uiState.selectedQuestionType == questionType,
+                        onClick = { onQuestionTypeSelected(questionType) })
                 }
             }
         }
@@ -75,9 +113,7 @@ private fun LobbyOption(label: String, selected: Boolean, onClick: () -> Unit) {
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             .selectable(
-                selected = selected,
-                onClick = onClick,
-                role = Role.RadioButton
+                selected = selected, onClick = onClick, role = Role.RadioButton
             ),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -91,6 +127,12 @@ private fun LobbyOption(label: String, selected: Boolean, onClick: () -> Unit) {
 @Composable
 private fun QuizLobbyScreenPreview() {
     Mobv_zadanieTheme {
-        QuizLobbyScreen()
+        QuizLobbyScreen(
+            uiState = LobbyUiState(isLoading = false),
+            onDifficultySelected = {},
+            onQuestionTypeSelected = {},
+            onCategorySelected = {},
+            onRetryClick = {}
+        )
     }
 }

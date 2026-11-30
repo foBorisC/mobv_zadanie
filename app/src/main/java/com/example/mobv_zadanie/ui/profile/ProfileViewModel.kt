@@ -45,13 +45,13 @@ class ProfileViewModel(private val repository: ProfileRepository) : ViewModel() 
 
     fun onNameChanged(newName: String) {
         _uiState.update { currentState ->
-            currentState.copy(name = newName)
+            currentState.copy(name = newName, isSaved = false, errorMessage = null)
         }
     }
 
     fun onAvatarSelected(newAvatarName: String) {
         _uiState.update { currentState ->
-            currentState.copy(avatarName = newAvatarName)
+            currentState.copy(avatarName = newAvatarName, isSaved = false, errorMessage = null)
         }
     }
 

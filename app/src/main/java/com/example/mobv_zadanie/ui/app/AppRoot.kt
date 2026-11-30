@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.mobv_zadanie.domain.repository.ProfileRepository
+import com.example.mobv_zadanie.ui.main.MainScreen
 import com.example.mobv_zadanie.ui.profile.ProfileRoute
 
 @Composable
@@ -44,7 +45,10 @@ fun AppRoot(
         }
 
         AppUiState.Ready -> {
-            lobbyContent()
+            MainScreen(
+                repository = repository,
+                lobbyContent = lobbyContent
+            )
         }
 
         AppUiState.Error -> {

@@ -16,12 +16,16 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.mobv_zadanie.domain.repository.ProfileRepository
 
 @Composable
-fun ProfileRoute(repository: ProfileRepository) {
+fun ProfileRoute(
+    repository: ProfileRepository,
+    viewModelKey: String = "onboarding-profile"
+) {
     val factory = remember(repository) {
         createProfileViewModelFactory(repository)
     }
 
     val profileViewModel: ProfileViewModel = viewModel(
+        key = viewModelKey,
         factory = factory
     )
 
