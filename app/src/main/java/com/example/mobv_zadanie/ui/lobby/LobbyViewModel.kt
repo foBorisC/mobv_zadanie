@@ -4,6 +4,7 @@ package com.example.mobv_zadanie.ui.lobby
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.mobv_zadanie.domain.model.Difficulty
+import com.example.mobv_zadanie.domain.model.GameMode
 import com.example.mobv_zadanie.domain.model.QuestionType
 import com.example.mobv_zadanie.domain.repository.TriviaRepository
 import kotlinx.coroutines.Job
@@ -72,6 +73,12 @@ class LobbyViewModel(private val triviaRepository: TriviaRepository) : ViewModel
     fun onDifficultySelected(difficulty: Difficulty) {
         _uiState.update { currentState ->
             currentState.copy(selectedDifficulty = difficulty)
+        }
+    }
+
+    fun onGameModeSelected(gameMode: GameMode) {
+        _uiState.update { currentState ->
+            currentState.copy(selectedGameMode = gameMode)
         }
     }
 

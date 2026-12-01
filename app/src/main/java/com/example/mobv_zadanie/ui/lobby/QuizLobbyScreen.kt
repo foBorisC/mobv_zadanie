@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.mobv_zadanie.domain.model.Difficulty
+import com.example.mobv_zadanie.domain.model.GameMode
 import com.example.mobv_zadanie.domain.model.QuestionType
 import com.example.mobv_zadanie.ui.theme.Mobv_zadanieTheme
 
@@ -32,7 +33,9 @@ fun QuizLobbyScreen(
     onDifficultySelected: (Difficulty) -> Unit,
     onQuestionTypeSelected: (QuestionType) -> Unit,
     onCategorySelected: (Int?) -> Unit,
-    onRetryClick: () -> Unit
+    onRetryClick: () -> Unit,
+    onGameModeSelected: (GameMode) -> Unit,
+    onStartClick: () -> Unit
 ) {
 
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
@@ -45,6 +48,13 @@ fun QuizLobbyScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text("Nastavenie kvízu", style = MaterialTheme.typography.headlineSmall)
+            Button(
+                onClick = onStartClick,
+                enabled = !uiState.isLoading && uiState.errorMessage == null &&
+                    uiState.categories.isNotEmpty(),
+                modifier = Modifier.fillMaxWidth()
+            ) { Text(if (uiState.selectedGameMode == GameMode.MARATHON)
+                "Spustiť maratón" else "Spustiť kvíz – 10 otázok") }
             Text("Kategória", style = MaterialTheme.typography.titleMedium)
             when {
                 uiState.isLoading -> {
@@ -93,6 +103,16 @@ fun QuizLobbyScreen(
                         onClick = { onDifficultySelected(difficulty) })
                 }
             }
+            Text("Herný režim", style = MaterialTheme.typography.titleMedium)
+            Column(Modifier.selectableGroup()) {
+                GameMode.entries.forEach { gameMode ->
+                    LobbyOption(
+                        label = gameMode.label,
+                        selected = uiState.selectedGameMode == gameMode,
+                        onClick = { onGameModeSelected(gameMode) }
+                    )
+                }
+            }
             Text("Typ otázok", style = MaterialTheme.typography.titleMedium)
             Column(Modifier.selectableGroup()) {
                 QuestionType.entries.forEach { questionType ->
@@ -132,7 +152,9 @@ private fun QuizLobbyScreenPreview() {
             onDifficultySelected = {},
             onQuestionTypeSelected = {},
             onCategorySelected = {},
-            onRetryClick = {}
+            onRetryClick = {},
+            onGameModeSelected = {},
+            onStartClick = {}
         )
     }
 }

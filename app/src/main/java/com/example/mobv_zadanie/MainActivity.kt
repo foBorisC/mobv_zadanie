@@ -12,9 +12,12 @@ import com.example.mobv_zadanie.data.repository.TriviaRepositoryImpl
 import com.example.mobv_zadanie.domain.repository.ProfileRepository
 import com.example.mobv_zadanie.domain.repository.TriviaRepository
 import com.example.mobv_zadanie.ui.app.AppRoot
-import com.example.mobv_zadanie.ui.lobby.LobbyRoute
+import com.example.mobv_zadanie.ui.quiz.QuizRoute
+import com.example.mobv_zadanie.ui.history.HistoryRoute
+import com.example.mobv_zadanie.data.local.history.QuizDatabase
+import com.example.mobv_zadanie.data.repository.HistoryRepositoryImpl
+import com.example.mobv_zadanie.domain.repository.HistoryRepository
 import com.example.mobv_zadanie.ui.theme.Mobv_zadanieTheme
-import com.example.mobv_zadanie.ui.lobby.QuizLobbyScreen
 
 class MainActivity : ComponentActivity() {
     private val profileRepository: ProfileRepository by lazy {
@@ -27,6 +30,10 @@ class MainActivity : ComponentActivity() {
         TriviaRepositoryImpl(remoteDataSource)
     }
 
+    private val historyRepository: HistoryRepository by lazy {
+        HistoryRepositoryImpl(QuizDatabase.getInstance(applicationContext).historyDao())
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -34,7 +41,8 @@ class MainActivity : ComponentActivity() {
             Mobv_zadanieTheme {
                 AppRoot(
                     repository = profileRepository,
-                    lobbyContent = { LobbyRoute(repository = triviaRepository) }
+                    lobbyContent = { QuizRoute(repository = triviaRepository, historyRepository = historyRepository) },
+                    historyContent = { HistoryRoute(repository = historyRepository) }
                 )
             }
         }

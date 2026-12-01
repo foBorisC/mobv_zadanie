@@ -25,7 +25,8 @@ import com.example.mobv_zadanie.ui.settings.SettingsScreen
 @Composable
 fun MainScreen(
     repository: ProfileRepository,
-    lobbyContent: @Composable () -> Unit
+    lobbyContent: @Composable () -> Unit,
+    historyContent: @Composable () -> Unit
 ) {
     var selectedTab by rememberSaveable { mutableStateOf(MainTab.QUIZ) }
     val stateHolder = rememberSaveableStateHolder()
@@ -47,6 +48,7 @@ fun MainScreen(
                                     when (tab) {
                                         MainTab.QUIZ -> R.drawable.ic_quiz
                                         MainTab.SETTINGS -> R.drawable.ic_settings
+                                        MainTab.HISTORY -> R.drawable.ic_history
                                     }
                                 ),
                                 contentDescription = null
@@ -67,6 +69,7 @@ fun MainScreen(
             stateHolder.SaveableStateProvider(selectedTab.name) {
                 when (selectedTab) {
                     MainTab.QUIZ -> lobbyContent()
+                    MainTab.HISTORY -> historyContent()
                     MainTab.SETTINGS -> SettingsScreen(repository = repository)
                 }
             }

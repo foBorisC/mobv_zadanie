@@ -6,9 +6,10 @@ import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.mobv_zadanie.domain.repository.TriviaRepository
+import com.example.mobv_zadanie.domain.model.QuizConfig
 
 @Composable
-fun LobbyRoute(repository: TriviaRepository) {
+fun LobbyRoute(repository: TriviaRepository, onStartQuiz: (QuizConfig) -> Unit) {
     val factory = remember(repository) {
         createLobbyViewModelFactory(repository)
     }
@@ -24,6 +25,11 @@ fun LobbyRoute(repository: TriviaRepository) {
         onDifficultySelected = lobbyViewModel::onDifficultySelected,
         onQuestionTypeSelected = lobbyViewModel::onQuestionTypeSelected,
         onCategorySelected = lobbyViewModel::onCategorySelected,
-        onRetryClick = lobbyViewModel::loadCategories
+        onRetryClick = lobbyViewModel::loadCategories,
+        onGameModeSelected = lobbyViewModel::onGameModeSelected,
+        onStartClick = {
+            onStartQuiz(QuizConfig(uiState.selectedCategoryid, uiState.selectedDifficulty,
+                uiState.selectedQuestionType, uiState.selectedGameMode))
+        }
     )
 }

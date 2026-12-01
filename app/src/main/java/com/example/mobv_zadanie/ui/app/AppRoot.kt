@@ -18,7 +18,8 @@ import com.example.mobv_zadanie.ui.profile.ProfileRoute
 @Composable
 fun AppRoot(
     repository: ProfileRepository,
-    lobbyContent: @Composable () -> Unit
+    lobbyContent: @Composable () -> Unit,
+    historyContent: @Composable () -> Unit
 ) {
     val factory = remember(repository) {
         createAppViewModelFactory(repository)
@@ -47,7 +48,8 @@ fun AppRoot(
         AppUiState.Ready -> {
             MainScreen(
                 repository = repository,
-                lobbyContent = lobbyContent
+                lobbyContent = lobbyContent,
+                historyContent = historyContent
             )
         }
 
