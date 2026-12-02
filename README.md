@@ -1,4 +1,4 @@
-# MOBV – Kvízová aplikácia
+# Otáznik – Kvízová aplikácia
 
 Semestrálna Android aplikácia vytvorená v Kotline pomocou Jetpack Compose a Material 3. Otázky a kategórie získava z [Open Trivia Database](https://opentdb.com/). Obsahuje klasický kvíz, maratón, používateľský profil, históriu výsledkov a gamifikačné výzvy.
 
