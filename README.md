@@ -198,10 +198,39 @@ Pred odovzdaním treba zostaviť APK z finálnej verzie zdrojového kódu a over
 
 ## Screenshoty
 
-Screenshoty budú doplnené pred odovzdaním. Odporúčané obrazovky: onboarding, lobby, prebiehajúci kvíz, výsledky, história s detailom, výzvy a nastavenia.
+### Konfigurácia kvízu
 
-Obrázky možno uložiť do `docs/screenshots/` a vložiť napríklad takto:
+<img src="screenshots/Screenshot%202026-12-02%20220205.png" alt="Screenshot 1" width="320">
 
-```markdown
-![Lobby – konfigurácia kvízu](docs/screenshots/lobby.png)
-```
+### Konfigurácia kvízu
+
+<img src="screenshots/Screenshot%202026-12-02%20220351.png" alt="Screenshot 2" width="320">
+
+### Nedostatočný počet otázok pre maratón
+
+<img src="screenshots/Screenshot%202026-12-02%20220411.png" alt="Screenshot 3" width="320">
+
+### Výsledok maratónu a rekord
+
+<img src="screenshots/Screenshot%202026-12-02%20220516.png" alt="Screenshot 4" width="320">
+
+### Zdieľanie výsledku
+
+<img src="screenshots/Screenshot%202026-12-02%20220531.png" alt="Screenshot 5" width="320">
+
+### Notifikácia o rekorde
+
+<img src="screenshots/Screenshot%202026-12-02%20220726.png" alt="Screenshot 6" width="320">
+
+### Nastavenie profilu
+
+<img src="screenshots/Screenshot%202026-12-02%20220739.png" alt="Screenshot 7" width="320">
+
+### Výzvy
+
+<img src="screenshots/Screenshot%202026-12-02%20220745.png" alt="Screenshot 8" width="320">
+
+### História
+
+<img src="screenshots/Screenshot%202026-12-02%20220751.png" alt="Screenshot 9" width="320">
+
