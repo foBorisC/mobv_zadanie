@@ -14,7 +14,8 @@ data class QuizResult(
     val durationMillis: Long,
     val answers: List<QuizAnswer>,
     val completionNote: String? = null,
-    val id: String = java.util.UUID.randomUUID().toString()
+    val id: String = java.util.UUID.randomUUID().toString(),
+    val finishedAtEpochMillis: Long = System.currentTimeMillis()
 ) {
     val correctCount: Int get() = answers.count { it.isCorrect }
     val incorrectCount: Int get() = answers.size - correctCount

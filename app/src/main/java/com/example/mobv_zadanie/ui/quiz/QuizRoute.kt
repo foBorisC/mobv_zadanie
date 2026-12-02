@@ -8,13 +8,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.mobv_zadanie.domain.repository.TriviaRepository
 import com.example.mobv_zadanie.domain.repository.HistoryRepository
+import com.example.mobv_zadanie.domain.notification.GameNotifications
 import com.example.mobv_zadanie.ui.lobby.LobbyRoute
 import com.example.mobv_zadanie.domain.model.GameMode
 
 @Composable
-fun QuizRoute(repository: TriviaRepository, historyRepository: HistoryRepository) {
-    val factory = remember(repository, historyRepository) {
-        createQuizViewModelFactory(repository, historyRepository)
+fun QuizRoute(repository: TriviaRepository, historyRepository: HistoryRepository, notifications: GameNotifications) {
+    val factory = remember(repository, historyRepository, notifications) {
+        createQuizViewModelFactory(repository, historyRepository, notifications)
     }
     val quizViewModel: QuizViewModel = viewModel(factory = factory)
     val state by quizViewModel.uiState.collectAsStateWithLifecycle()
@@ -67,6 +68,7 @@ fun QuizRoute(repository: TriviaRepository, historyRepository: HistoryRepository
         QuizPhase.RESULTS -> state.result?.let {
             QuizResultScreen(it, onReturn = quizViewModel::returnToLobby,
                 isSaving = state.isSavingResult, isSaved = state.resultSaved,
+                newMarathonRecord = state.newMarathonRecord,
                 saveError = state.saveError, onRetrySave = quizViewModel::saveResult)
         }
     }

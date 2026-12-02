@@ -11,6 +11,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -26,10 +27,20 @@ import com.example.mobv_zadanie.ui.settings.SettingsScreen
 fun MainScreen(
     repository: ProfileRepository,
     lobbyContent: @Composable () -> Unit,
-    historyContent: @Composable () -> Unit
+    historyContent: @Composable () -> Unit,
+    challengesContent: @Composable () -> Unit,
+    requestedTab: MainTab? = null,
+    onTabRequestConsumed: () -> Unit = {}
 ) {
     var selectedTab by rememberSaveable { mutableStateOf(MainTab.QUIZ) }
     val stateHolder = rememberSaveableStateHolder()
+
+    LaunchedEffect(requestedTab) {
+        requestedTab?.let {
+            selectedTab = it
+            onTabRequestConsumed()
+        }
+    }
 
     BackHandler(enabled = selectedTab != MainTab.QUIZ) {
         selectedTab = MainTab.QUIZ
@@ -49,6 +60,7 @@ fun MainScreen(
                                         MainTab.QUIZ -> R.drawable.ic_quiz
                                         MainTab.SETTINGS -> R.drawable.ic_settings
                                         MainTab.HISTORY -> R.drawable.ic_history
+                                        MainTab.CHALLENGES -> R.drawable.ic_challenges
                                     }
                                 ),
                                 contentDescription = null
@@ -70,6 +82,7 @@ fun MainScreen(
                 when (selectedTab) {
                     MainTab.QUIZ -> lobbyContent()
                     MainTab.HISTORY -> historyContent()
+                    MainTab.CHALLENGES -> challengesContent()
                     MainTab.SETTINGS -> SettingsScreen(repository = repository)
                 }
             }

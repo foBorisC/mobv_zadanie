@@ -8,6 +8,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.mobv_zadanie.domain.model.*
 import java.util.Locale
@@ -103,9 +104,11 @@ fun QuizResultScreen(
     onReturn: () -> Unit,
     isSaving: Boolean = false,
     isSaved: Boolean = false,
+    newMarathonRecord: Boolean = false,
     saveError: String? = null,
     onRetrySave: () -> Unit = {}
 ) {
+    val context = LocalContext.current
     Scaffold { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(padding),
@@ -118,6 +121,14 @@ fun QuizResultScreen(
                     Text(if (marathon) "Výsledok maratónu" else "Výsledok kvízu",
                         style = MaterialTheme.typography.headlineMedium)
                     if (marathon) Text("Skóre: ${result.correctCount}")
+                    if (marathon && newMarathonRecord) {
+                        Surface(color = MaterialTheme.colorScheme.primaryContainer,
+                            shape = MaterialTheme.shapes.medium) {
+                            Text("Nový osobný rekord! ${result.correctCount} správnych odpovedí.",
+                                modifier = Modifier.padding(16.dp),
+                                style = MaterialTheme.typography.titleMedium)
+                        }
+                    }
                     Text("Správne: ${result.correctCount} / ${result.answers.size}")
                     Text("Nesprávne: ${result.incorrectCount}")
                     result.completionNote?.let { Text(it) }
@@ -128,6 +139,9 @@ fun QuizResultScreen(
                     saveError?.let {
                         Text(it, color = MaterialTheme.colorScheme.error)
                         Button(onClick = onRetrySave) { Text("Zopakovať uloženie") }
+                    }
+                    OutlinedButton(onClick = { shareQuizResult(context, result) }) {
+                        Text("Zdieľať výsledok")
                     }
                     Button(onClick = onReturn, enabled = !isSaving) { Text("Späť") }
                     Text("Rozbor odpovedí", style = MaterialTheme.typography.titleLarge)

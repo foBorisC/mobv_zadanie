@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.mobv_zadanie.domain.model.*
 import com.example.mobv_zadanie.domain.repository.TriviaRepository
 import com.example.mobv_zadanie.domain.repository.HistoryRepository
+import com.example.mobv_zadanie.domain.notification.GameNotifications
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -17,7 +18,8 @@ import java.io.IOException
 
 class QuizViewModel(
     private val repository: TriviaRepository,
-    private val historyRepository: HistoryRepository
+    private val historyRepository: HistoryRepository,
+    private val notifications: GameNotifications
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(QuizUiState())
     val uiState = _uiState.asStateFlow()
@@ -174,10 +176,13 @@ class QuizViewModel(
         _uiState.value = state.copy(isSavingResult = true, saveError = null)
         saveJob = viewModelScope.launch {
             try {
-                historyRepository.saveResult(result)
+                val outcome = historyRepository.saveResult(result)
                 if (_uiState.value.result?.id == result.id) {
-                    _uiState.value = _uiState.value.copy(isSavingResult = false, resultSaved = true)
+                    _uiState.value = _uiState.value.copy(isSavingResult = false, resultSaved = true,
+                        newMarathonRecord = outcome.newMarathonRecord)
                 }
+                // Posting a notification must not turn a successful database save into a save error.
+                runCatching { notifications.onResultSaved(result, outcome.newMarathonRecord) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

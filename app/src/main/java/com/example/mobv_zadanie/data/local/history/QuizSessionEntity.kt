@@ -1,6 +1,7 @@
 package com.example.mobv_zadanie.data.local.history
 
 import androidx.room.Entity
+import androidx.room.ColumnInfo
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.example.mobv_zadanie.domain.model.*
@@ -18,5 +19,6 @@ data class QuizSessionEntity(
     val questionCount: Int,
     val correctCount: Int,
     val incorrectCount: Int,
-    val completionNote: String?
+    val completionNote: String?,
+    @ColumnInfo(defaultValue = "0") val finishedAtEpochMillis: Long = 0L
 )

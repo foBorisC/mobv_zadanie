@@ -42,6 +42,7 @@ ksp {
 }
 
 dependencies {
+    implementation(libs.work.runtime)
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)

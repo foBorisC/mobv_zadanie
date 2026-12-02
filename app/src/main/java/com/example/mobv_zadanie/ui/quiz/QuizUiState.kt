@@ -16,6 +16,7 @@ data class QuizUiState(
     val errorMessage: String? = null,
     val isSavingResult: Boolean = false,
     val resultSaved: Boolean = false,
+    val newMarathonRecord: Boolean = false,
     val saveError: String? = null,
     val isPrefetching: Boolean = false,
     val batchError: String? = null,

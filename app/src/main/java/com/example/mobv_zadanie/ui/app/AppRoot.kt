@@ -13,13 +13,17 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.mobv_zadanie.domain.repository.ProfileRepository
 import com.example.mobv_zadanie.ui.main.MainScreen
+import com.example.mobv_zadanie.ui.main.MainTab
 import com.example.mobv_zadanie.ui.profile.ProfileRoute
 
 @Composable
 fun AppRoot(
     repository: ProfileRepository,
     lobbyContent: @Composable () -> Unit,
-    historyContent: @Composable () -> Unit
+    historyContent: @Composable () -> Unit,
+    challengesContent: @Composable () -> Unit,
+    requestedTab: MainTab? = null,
+    onTabRequestConsumed: () -> Unit = {}
 ) {
     val factory = remember(repository) {
         createAppViewModelFactory(repository)
@@ -49,7 +53,10 @@ fun AppRoot(
             MainScreen(
                 repository = repository,
                 lobbyContent = lobbyContent,
-                historyContent = historyContent
+                historyContent = historyContent,
+                challengesContent = challengesContent,
+                requestedTab = requestedTab,
+                onTabRequestConsumed = onTabRequestConsumed
             )
         }
 

@@ -5,10 +5,12 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.mobv_zadanie.domain.repository.TriviaRepository
 import com.example.mobv_zadanie.domain.repository.HistoryRepository
+import com.example.mobv_zadanie.domain.notification.GameNotifications
 
 fun createQuizViewModelFactory(
     repository: TriviaRepository,
-    historyRepository: HistoryRepository
+    historyRepository: HistoryRepository,
+    notifications: GameNotifications
 ): ViewModelProvider.Factory = viewModelFactory {
-    initializer { QuizViewModel(repository, historyRepository) }
+    initializer { QuizViewModel(repository, historyRepository, notifications) }
 }

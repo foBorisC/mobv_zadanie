@@ -1,4 +1,5 @@
 [versions]
+work = "2.12.0"
 room = "2.8.5"
 ksp = "2.3.14"
 retrofit = "3.0.0"
@@ -13,6 +14,7 @@ kotlin = "2.2.10"
 composeBom = "2026.02.01"
 
 [libraries]
+work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
 room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
